@@ -1,0 +1,13 @@
+lumen\Main$ModuleEntry.class
+lumen\Buddy.class
+lumen\Insights$HealthValue.class
+lumen\Insights$FocusValue.class
+lumen\Insights$CaptureValue.class
+lumen\Insights$Totals.class
+lumen\Database$BudgetRecord.class
+lumen\Insights$EcoTotals.class
+lumen\Insights$BudgetValue.class
+lumen\InsightsService.class
+lumen\Insights$EcoValue.class
+lumen\Insights$AnalyticsData.class
+lumen\QuickParser$ParsedEntry.class

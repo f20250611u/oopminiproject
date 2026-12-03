@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumen — your dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard" data-theme="sage-light">
+  <aside class="sidebar">
+    <a class="brand" href="index.html">lumen<span>.</span></a>
+    <nav aria-label="Dashboard">
+      <button class="nav-link active" data-view="today">Today</button><button class="nav-link" data-view="tasks">Tasks</button>
+      <button class="nav-link" data-view="calendar">Calendar</button><button class="nav-link" data-view="habits">Habits</button>
+      <button class="nav-link" data-view="goals">Goals</button><button class="nav-link" data-view="notes">Notes / Journal</button>
+      <button class="nav-link" data-view="budget">Budget</button><button class="nav-link" data-view="health">Health</button>
+      <button class="nav-link" data-view="meals">Meals</button><button class="nav-link" data-view="eco">Ecological footprint</button>
+      <button class="nav-link" data-view="buddies">Buddies</button><button class="nav-link" data-view="focus">Focus Room</button>
+      <button class="nav-link" data-view="insights">Insights</button>
+      <button class="nav-link" data-view="records">My records</button>
+      <button class="nav-link" data-view="settings">Settings</button>
+    </nav>
+    <a class="button secondary signout logout-button" href="login.html">Sign out</a>
+  </aside>
+  <main class="workspace">
+    <section class="quick-capture card" aria-label="Quick capture">
+      <form id="quick-capture-form">
+        <input id="quick-capture-text" placeholder="Try “Spent 50 AED on lunch” or “Call mom tomorrow”" aria-label="Quick capture" required>
+        <button class="button" type="submit">Capture</button>
+      </form>
+      <p class="muted small" id="capture-status" aria-live="polite">Type a sentence to capture it.</p>
+      <div class="confirm-card hidden" id="capture-confirm" aria-live="polite">
+        <p id="capture-preview"></p>
+        <form id="capture-edit-form" class="capture-edit-form">
+          <label>Module
+            <select name="module" id="capture-edit-module">
+              <option>Notes</option><option>Tasks</option><option>Budget</option><option>Meals</option>
+              <option>Health</option><option>Sleep</option><option>Habits</option><option>Goals</option>
+              <option>Ecological footprint</option>
+            </select>
+          </label>
+          <label>Title<input name="title" id="capture-edit-title"></label>
+          <label>Details<input name="details" id="capture-edit-details"></label>
+          <label>Amount<input name="amount" id="capture-edit-amount" type="number" min="0" step="0.01"></label>
+          <label>Currency<select name="currency" id="capture-edit-currency">
+            <option>AED</option><option>USD</option><option>EUR</option><option>GBP</option><option>INR</option>
+            <option>SAR</option><option>QAR</option><option>KWD</option><option>JPY</option><option>AUD</option><option>CAD</option>
+          </select></label>
+          <label>Date<input name="date" id="capture-edit-date" type="date"></label>
+        </form>
+        <button class="button" id="capture-save" type="button">Save</button>
+        <button class="button secondary" id="capture-cancel" type="button">Cancel</button>
+      </div>
+    </section>
+    <section class="view active" id="today"><p class="eyebrow">YOUR SAVED ACTIVITY</p><h1>Today</h1><p class="intro">A quick view of what is due, scheduled, or checked in today.</p>
+      <div class="cards"><article class="card"><h2>Tasks</h2><div id="today-tasks">Loading tasks…</div></article>
+      <article class="card"><h2>Habits</h2><div id="today-habits">Loading habits…</div></article>
+      <article class="card"><h2>Events</h2><div id="today-events">Loading events…</div></article>
+      <article class="card"><h2>Meals</h2><div id="today-meals">Loading meals…</div></article>
+      <article class="card"><h2>Health check-in</h2><div id="today-health">Loading health data…</div></article>
+      <article class="card"><h2>Focus sessions</h2><div id="today-focus">Loading focus sessions…</div></article>
+      <article class="card"><h2>Nudge inbox</h2><div id="today-nudges">Loading nudges…</div></article></div>
+    </section>
+    <section class="view" id="tasks">
+      <h1>Tasks</h1>
+      <div class="card task-composer">
+        <form class="inline-form" id="manual-task-form">
+          <input name="title" placeholder="What needs to be done?" required>
+          <select name="priority" aria-label="Priority"><option value="">Priority</option><option>High</option><option>Medium</option><option>Low</option></select>
+          <input name="due" type="date" aria-label="Due date">
+          <button class="button">Add task</button>
+        </form>
+        <p class="muted small" id="manual-task-status" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="view" id="records">
+      <h1>My records</h1>
+      <div class="card">
+        <div class="actions">
+          <button class="button secondary record-filter active" type="button" data-deleted="false">Saved</button>
+          <button class="button secondary record-filter" type="button" data-deleted="true">Deleted</button>
+          <label class="record-module-filter">Module
+            <select id="records-module-filter" aria-label="Filter records by module">
+              <option value="all">All modules</option>
+              <option value="Budget">Budget</option><option value="Tasks">Tasks</option>
+              <option value="Calendar">Calendar</option><option value="Habits">Habits</option>
+              <option value="Goals">Goals</option><option value="Notes">Notes</option>
+              <option value="Health">Health</option><option value="Meals">Meals</option>
+              <option value="Ecological footprint">Ecological footprint</option><option value="Buddies">Buddies</option>
+              <option value="Shared goals">Shared goals</option><option value="Focus Rooms">Focus Rooms</option>
+              <option value="Nudges">Nudges</option><option value="Insights">Insights</option>
+            </select>
+          </label>
+        </div>
+        <p id="records-status" class="muted small" aria-live="polite"></p>
+        <div id="records-list" class="record-list"></div>
+        <form id="record-editor" class="insight-form hidden"></form>
+      </div>
+    </section>
+    <section class="view" id="calendar"><h1>Calendar</h1><div class="card"><form class="inline-form" id="calendar-form"><input name="title" placeholder="New event" required><input name="when" type="datetime-local" aria-label="Event time" required><button class="button">Add event</button></form><p id="calendar-status" class="muted small" aria-live="polite"></p></div></section>
+    <section class="view" id="habits"><h1>Habits</h1><div class="card"><form class="inline-form" id="habit-form"><input name="title" placeholder="Habit name" required><input name="cadence" placeholder="e.g. daily" value="daily" required><button class="button">Add habit</button></form><p id="habit-status" class="muted small" aria-live="polite"></p></div></section>
+    <section class="view" id="goals"><h1>Goals</h1><div class="card"><form class="inline-form" id="goal-form"><input name="title" placeholder="Goal name" required><input name="progress" type="number" min="0" max="100" value="0" aria-label="Progress percent" required><button class="button">Save goal</button></form><p id="goal-status" class="muted small" aria-live="polite"></p></div></section>
+    <section class="view" id="notes"><h1>Notes / Journal</h1><div class="card"><form id="note-form" class="insight-form"><input name="title" placeholder="Note title" required><textarea name="body" placeholder="Write a note..." required></textarea><div class="inline-form"><input name="tags" placeholder="Tags"><select name="mood" aria-label="Mood"><option value="">Mood</option><option>Great</option><option>Good</option><option>Okay</option><option>Low</option></select><button class="button">Save note</button></div></form><p id="note-status" class="muted small" aria-live="polite"></p></div></section>
+    <section class="view" id="budget">
+      <h1>Budget</h1>
+      <form class="card insight-form budget-form" id="budget-form">
+        <h2>Add entry</h2>
+        <label>Amount<input name="amount" type="number" min="0.000000000000000001" step="any" required></label>
+        <label>Currency<select name="currency" required>
+          <option>AED</option><option>USD</option><option>EUR</option><option>GBP</option><option>INR</option>
+          <option>SAR</option><option>QAR</option><option>KWD</option><option>JPY</option><option>AUD</option><option>CAD</option>
+        </select></label>
+        <label>Type<select name="type" required><option>Expense</option><option>Income</option></select></label>
+        <label>Category<input name="category" type="text" required></label>
+        <label>Date<input name="date" type="date" required></label>
+        <label>Description<input name="description" type="text" placeholder="e.g. saving for a trip"></label>
+        <div class="actions"><button class="button" type="submit">Save entry</button></div>
+        <p id="budget-status" class="muted small" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="view" id="health"><h1>Health</h1><div class="card"><form class="insight-form" id="health-form"><label>Date<input name="date" type="date" required></label><label>Sleep hours<input name="sleep" type="number" min="0" max="24" step=".1" required></label><label>Mood (1–5)<select name="mood" required><option value="">Choose mood</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label class="check"><input name="restDay" type="checkbox"> This was a rest day</label><button class="button">Save check-in</button></form><p id="health-status" class="muted small" aria-live="polite"></p></div></section>
+    <section class="view" id="meals"><h1>Meals</h1><div class="card"><form class="inline-form" id="meal-form"><input name="title" placeholder="Meal or dish" required><select name="mealType" aria-label="Meal type" required><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select><input name="date" type="date" aria-label="Meal date" required><button class="button">Add meal</button></form><p id="meal-status" class="muted small" aria-live="polite"></p></div></section>
+    <section class="view" id="eco"><h1>Ecological footprint</h1><form class="card insight-form" id="eco-insight-form">
+      <h2>Eco-friendly meal or purchase</h2>
+      <label>Date<input type="date" name="date" required></label>
+      <label>Type<select name="type"><option>Meal</option><option>Purchase</option></select></label>
+      <label>Item<input name="label" placeholder="e.g. local vegetables" required></label>
+      <label>Eco tag<select name="tag"><option value="1">1 · Low</option><option value="2">2 · Medium</option><option value="3">3 · High</option></select></label>
+      <button class="button">Save eco entry</button><p class="muted small" id="eco-insight-status" aria-live="polite"></p>
+    </form></section>
+    <section class="view" id="buddies">
+      <h1>Accountability buddies</h1>
+      <p class="intro">Manage local buddy profiles, share a goal or habit, and send a gentle nudge.</p>
+      <div class="cards">
+        <form class="card insight-form" id="buddy-form">
+          <h2>Add a buddy</h2>
+          <label>Name<input name="name" maxlength="80" required></label>
+          <label>Status<select name="status"><option value="pending">Pending</option><option value="active">Active</option></select></label>
+          <button class="button">Add buddy</button>
+          <p class="muted small" id="buddy-status" aria-live="polite"></p>
+        </form>
+        <form class="card insight-form" id="shared-goal-form">
+          <h2>Share a goal or habit</h2>
+          <label>Buddy<select name="buddyId" id="shared-buddy-select" required></select></label>
+          <label>Existing goal or habit<select name="captureId" id="shared-capture-select" required></select></label>
+          <button class="button">Link shared goal</button>
+          <p class="muted small" id="shared-goal-status" aria-live="polite"></p>
+        </form>
+        <form class="card insight-form" id="nudge-form">
+          <h2>Send a friendly nudge</h2>
+          <label>Active buddy<select name="buddyId" id="nudge-buddy-select" required></select></label>
+          <label>Message<select name="message" required>
+            <option>Time to focus?</option><option>Nice streak, keep going!</option>
+            <option>Want to check in on our shared goal?</option>
+            <option>You have got this. One small step is enough.</option>
+            <option>Proud of the progress you are making.</option>
+          </select></label>
+          <button class="button">Send nudge</button>
+          <p class="muted small" id="nudge-status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="cards">
+        <article class="card"><h2>Your buddies</h2><div id="buddies-list" class="feature-record-list">Loading buddies…</div></article>
+        <article class="card"><h2>Shared progress</h2><div id="shared-goals-list" class="feature-record-list">Loading shared goals…</div></article>
+      </div>
+    </section>
+    <section class="view" id="focus">
+      <h1>Focus Room</h1>
+      <p class="intro">A quiet local room for focused work. Buddy activity is simulated on this device.</p>
+      <div class="cards">
+        <form class="card insight-form" id="focus-room-form">
+          <h2>Room setup</h2>
+          <label>Room name<input name="roomName" maxlength="80" required value="Focus Room"></label>
+          <label>Focus minutes<input name="focusMinutes" type="number" min="1" max="180" value="25" required></label>
+          <label>Break minutes<input name="breakMinutes" type="number" min="1" max="60" value="5" required></label>
+          <fieldset class="room-members"><legend>Room members</legend><p class="muted small">You are always included. Select local buddy profiles.</p><div id="focus-member-options"></div></fieldset>
+          <button class="button">Save room settings</button>
+          <p class="muted small" id="focus-room-status" aria-live="polite"></p>
+        </form>
+        <article class="card focus-timer-card">
+          <h2 id="focus-room-title">Focus Room</h2>
+          <label>Task from Tasks<select id="focus-task-select"><option value="">Free focus</option></select></label>
+          <label>Topic<input id="focus-topic" maxlength="120" placeholder="Optional focus topic"></label>
+          <div class="focus-timer" aria-live="polite">
+            <span class="record-badge" id="focus-mode">Focus</span>
+            <strong id="focus-timer-display">25:00</strong>
+          </div>
+          <p id="focus-timer-status" class="muted small">Ready when you are.</p>
+          <div class="actions">
+            <button class="button" id="focus-start" type="button">Start</button>
+            <button class="button secondary" id="focus-pause" type="button">Pause</button>
+            <button class="button secondary" id="focus-reset" type="button">Reset</button>
+          </div>
+          <h3>In this room</h3><div id="focus-room-members-list" class="feature-record-list">Loading room…</div>
+        </article>
+      </div>
+    </section>
+    <section class="view" id="insights">
+      <h1>Insights</h1>
+      <article class="card insight-summary-panel">
+        <h2>Summary and Areas to Improve</h2>
+        <div id="insights-summary-sentences" class="insight-summary-sentences" aria-live="polite">
+          <p>Loading your saved-data summary…</p>
+        </div>
+        <div class="insight-summary-columns">
+          <section>
+            <h3>Strengths</h3>
+            <ul id="insights-strengths"><li>Loading…</li></ul>
+          </section>
+          <section>
+            <h3>Areas to improve</h3>
+            <ul id="insights-improvements"><li>Loading…</li></ul>
+          </section>
+        </div>
+        <h3>Module status</h3>
+        <ul id="insights-module-statuses" class="insight-module-statuses" aria-label="Status by module">
+          <li>Loading module statuses…</li>
+        </ul>
+      </article>
+      <div class="card insights-filter">
+        <label for="insights-period">Date range</label>
+        <select id="insights-period">
+          <option value="7">Last 7 days</option>
+          <option value="30">Last 30 days</option>
+          <option value="all">All time</option>
+        </select>
+        <p class="muted small">The charts refresh with the latest saved data. Summary cards above stay all-time; currencies are shown separately.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><h2>Sustainable pace</h2><p id="pace-result">Loading weekly data…</p><p id="budget-result">Loading budget data…</p><p id="notes-result">Loading notes data…</p></article>
+        <article class="card"><h2>Eco score</h2><p id="eco-result">Loading weekly data…</p><p id="eco-history-result">Loading footprint history…</p><p id="meals-result">Loading meal data…</p></article>
+        <article class="card"><h2>Sleep and mood</h2><p id="correlation-result">Loading weekly data…</p><p id="health-result">Loading health data…</p></article>
+        <article class="card"><h2>Focus practice</h2><p id="focus-result">Loading focus data…</p></article>
+        <article class="card"><h2>Balance wheel</h2><canvas id="balance-chart" width="420" height="340" aria-label="Radar chart of eight life areas scored from zero to ten"></canvas><p id="balance-result">Loading balance data…</p><p id="tasks-result">Loading task data…</p><p id="goals-result">Loading goal data…</p><p id="habits-result">Loading habit data…</p></article>
+      </div>
+      <div class="insights-chart-grid">
+        <article class="card insights-chart-card insights-chart-wide">
+          <h2>Budget · income, expenses, and savings</h2>
+          <div id="budget-currency-charts" class="budget-chart-grid"></div>
+          <p id="budget-chart-empty" class="muted chart-empty" aria-live="polite">Loading budget data…</p>
+          <h2 class="chart-subheading">Savings by category or purpose</h2>
+          <div id="budget-purpose-charts" class="budget-chart-grid"></div>
+          <p id="budget-purpose-empty" class="muted chart-empty" aria-live="polite"></p>
+        </article>
+        <article class="card insights-chart-card">
+          <h2>Health · sleep and mood</h2>
+          <div class="chart-container"><canvas id="health-chart" role="img" aria-label="Line chart of sleep and mood over time"></canvas></div>
+          <p id="health-chart-empty" class="muted chart-empty" aria-live="polite">Loading health data…</p>
+        </article>
+        <article class="card insights-chart-card">
+          <h2>Meals · entries per day</h2>
+          <p class="muted chart-note">Counts saved meals by day; meal type is stored with each entry.</p>
+          <div class="chart-container"><canvas id="meals-chart" role="img" aria-label="Bar chart of meals per day"></canvas></div>
+          <p id="meals-chart-empty" class="muted chart-empty" aria-live="polite">Loading meal data…</p>
+        </article>
+        <article class="card insights-chart-card">
+          <h2>Tasks · status</h2>
+          <p class="muted chart-note">The date filter uses each task's creation date.</p>
+          <div class="chart-container"><canvas id="tasks-chart" role="img" aria-label="Doughnut chart of completed, pending, and overdue tasks"></canvas></div>
+          <p id="tasks-chart-empty" class="muted chart-empty" aria-live="polite">Loading task data…</p>
+        </article>
+        <article class="card insights-chart-card">
+          <h2>Ecological footprint · average eco tag</h2>
+          <p class="muted chart-note">Uses the saved eco tag scale (1–3); a carbon footprint value is not recorded.</p>
+          <div class="chart-container"><canvas id="eco-chart" role="img" aria-label="Line chart of average ecological tag over time"></canvas></div>
+          <p id="eco-chart-empty" class="muted chart-empty" aria-live="polite">Loading footprint data…</p>
+        </article>
+        <article class="card insights-chart-card">
+          <h2>Goals · progress</h2>
+          <div class="chart-container"><canvas id="goals-chart" role="img" aria-label="Horizontal bars showing progress for each goal"></canvas></div>
+          <p id="goals-chart-empty" class="muted chart-empty" aria-live="polite">Loading goal data…</p>
+        </article>
+        <article class="card insights-chart-card">
+          <h2>Habits · completion rate</h2>
+          <div class="chart-container"><canvas id="habits-chart" role="img" aria-label="Bar chart of completion rate for each habit"></canvas></div>
+          <p id="habits-chart-empty" class="muted chart-empty" aria-live="polite">Loading habit data…</p>
+        </article>
+        <article class="card insights-chart-card">
+          <h2>Notes · entries per week</h2>
+          <div class="chart-container"><canvas id="notes-chart" role="img" aria-label="Bar chart of notes per week"></canvas></div>
+          <p id="notes-chart-empty" class="muted chart-empty" aria-live="polite">Loading notes data…</p>
+        </article>
+        <article class="card insights-chart-card">
+          <h2>Focus · minutes per day</h2>
+          <div class="chart-container"><canvas id="focus-chart" role="img" aria-label="Bar chart of focus minutes per day"></canvas></div>
+          <p id="focus-chart-empty" class="muted chart-empty" aria-live="polite">Loading focus data…</p>
+        </article>
+      </div>
+      <div class="cards">
+        <form class="card insight-form" id="daily-insight-form">
+          <h2>Sleep, mood, and rest</h2>
+          <label>Date<input type="date" name="date" required></label>
+          <label>Sleep hours<input type="number" name="sleep" min="0.1" max="24" step="0.1" required></label>
+          <label>Mood (1–5)<select name="mood" required><option value="">Choose mood</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+          <label><input type="checkbox" name="restDay" value="true"> This was a rest day</label>
+          <button class="button">Save check-in</button><p class="muted small" id="daily-insight-status" aria-live="polite"></p>
+        </form>
+        <form class="card insight-form balance-form" id="balance-insight-form">
+          <h2>Weekly balance counts</h2><label>Date<input type="date" name="date" required></label>
+          <label>Health<input type="number" name="Health" min="0" max="1000" value="0" required></label>
+          <label>Career<input type="number" name="Career" min="0" max="1000" value="0" required></label>
+          <label>Finance<input type="number" name="Finance" min="0" max="1000" value="0" required></label>
+          <label>Relationships<input type="number" name="Relationships" min="0" max="1000" value="0" required></label>
+          <label>Growth<input type="number" name="Growth" min="0" max="1000" value="0" required></label>
+          <label>Fun<input type="number" name="Fun" min="0" max="1000" value="0" required></label>
+          <label>Environment<input type="number" name="Environment" min="0" max="1000" value="0" required></label>
+          <label>Rest<input type="number" name="Rest" min="0" max="1000" value="0" required></label>
+          <button class="button">Save balance counts</button><p class="muted small" id="balance-insight-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+    <section class="view" id="settings"><h1>Settings</h1><div class="card settings"><label class="setting-row" for="theme-select">Accent theme<select id="theme-select"><option value="sage">Sage</option><option value="lavender">Lavender</option><option value="sand">Sand</option><option value="ocean">Ocean</option></select></label><label class="setting-row" for="theme-toggle"><input id="theme-toggle" type="checkbox"> Use dark theme</label><form id="password-form"><label>Current password<input name="oldPassword" type="password" autocomplete="current-password" required></label><label>New password<input name="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label>Confirm new password<input name="passwordConfirm" type="password" autocomplete="new-password" minlength="8" required></label><button class="button">Update password</button><p class="muted small" id="password-status" aria-live="polite"></p></form><div class="actions"><button class="button secondary" id="export-csv" type="button">Export CSV</button><button class="button secondary" id="backup-db" type="button">Back up</button><a class="button secondary logout-button" href="login.html">Sign out</a></div></div></section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
